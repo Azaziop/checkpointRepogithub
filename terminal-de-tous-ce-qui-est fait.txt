@@ -1,0 +1,220 @@
+anass@192 projet-notes % git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint:   git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint:   git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /Users/anass/projet-notes/.git/
+anass@192 projet-notes % mkdir notes
+anass@192 projet-notes % touch notes/.gitkeep
+anass@192 projet-notes % git add .
+anass@192 projet-notes % git commit -m "Initialisation du projet et du dossier note"
+[master (root-commit) f2f3655] Initialisation du projet et du dossier note
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 notes/.gitkeep
+anass@192 projet-notes % git checkout -b note-alice
+Switched to a new branch 'note-alice'
+anass@192 projet-notes % echo "# notes alice" > notes/note1.md
+anass@192 projet-notes % git add notes/note1.md
+anass@192 projet-notes % git commit -m "ajout de la premiere note d'alice"
+
+[note-alice a612654] ajout de la premiere note d'alice
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes/note1.md
+anass@192 projet-notes % git checkout -b note-bob
+Switched to a new branch 'note-bob'
+anass@192 projet-notes % echo "#notes bob"> notes/note2.md
+anass@192 projet-notes % git add nodes/note2.md
+fatal: pathspec 'nodes/note2.md' did not match any files
+anass@192 projet-notes % git add notes/note2.md
+anass@192 projet-notes % git commit -m "ajout de la deuxieme note à bob"
+[note-bob d610746] ajout de la deuxieme note à bob
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes/note2.md
+anass@192 projet-notes % git checkout main
+error: pathspec 'main' did not match any file(s) known to git
+anass@192 projet-notes % git checkout note-alice
+Switched to branch 'note-alice'
+anass@192 projet-notes % git branch
+  master
+* note-alice
+  note-bob
+anass@192 projet-notes % git branch main
+anass@192 projet-notes % git checkout main
+Switched to branch 'main'
+anass@192 projet-notes % git checkout note-alice
+Switched to branch 'note-alice'
+anass@192 projet-notes % echo "contenu edité par alice " >> notes/note1.md
+
+anass@192 projet-notes % git commit -am "Alice a modifié la note 1"
+[note-alice 4caae16] Alice a modifié la note 1
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+)
+anass@192 projet-notes % git checkout note-bob
+Switched to branch 'note-bob'
+anass@192 projet-notes % echo "Contenu edité par bob" >> notes/note1.md
+anass@192 projet-notes % git commit -am "Bob a modifié aussi la note 1"
+[note-bob 7368a73] Bob a modifié aussi la note 1
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+)
+anass@192 projet-notes % git checkout main
+Switched to branch 'main'
+anass@192 projet-notes % git merge note-alice
+Updating a612654..4caae16
+Fast-forward
+ notes/note1.md | 1 +
+ 1 file changed, 1 insertion(+)
+anass@192 projet-notes % git merge note-bob
+Auto-merging notes/note1.md
+CONFLICT (content): Merge conflict in notes/note1.md
+Automatic merge failed; fix conflicts and then commit the result.
+anass@192 projet-notes % git add notes/note1.md
+anass@192 projet-notes % git commit -m "resolution du conflit entre alice et bob sur note1.md file"
+[main 18876f7] resolution du conflit entre alice et bob sur note1.md file
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+anass@192 projet-notes % git remote add origin https://github.com/Azaziop/checkpointRepogithub.git
+anass@192 projet-notes % git branch -M main
+anass@192 projet-notes % git push -u origin main
+Enumerating objects: 24, done.
+Counting objects: 100% (24/24), done.
+Delta compression using up to 10 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (24/24), 1.88 KiB | 1.88 MiB/s, done.
+Total 24 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), done.
+To https://github.com/Azaziop/checkpointRepogithub.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+anass@192 projet-notes % git fetch
+anass@192 projet-notes % git pull origin main
+From https://github.com/Azaziop/checkpointRepogithub
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+anass@192 projet-notes % cd .git/hooks
+anass@192 hooks % nano pre-commit
+anass@192 hooks % chmod +x pre-commit
+anass@192 hooks % cd ../..
+anass@192 projet-notes % echo "Pas de titre ici" > notes/test_erreur.md
+anass@192 projet-notes % git add notes/test_erreur.md
+anass@192 projet-notes % git commit -m "test de blocage"
+Unknown option: n
+Usage: head [-options] <url>...
+    -m <method>   use method for the request (default is 'HEAD')
+    -f            make request even if head believes method is illegal
+    -b <base>     Use the specified URL as base
+    -t <timeout>  Set timeout value
+    -i <time>     Set the If-Modified-Since header on the request
+    -c <conttype> use this content-type for POST, PUT, CHECKIN
+    -a            Use text mode for content I/O
+    -p <proxyurl> use this as a proxy
+    -P            don't load proxy settings from environment
+    -H <header>   send this HTTP header (you can specify several)
+
+    -u            Display method and URL before any response
+    -U            Display request headers (implies -u)
+    -s            Display response status code
+    -S            Display response status chain
+    -e            Display response headers
+    -d            Do not display content
+    -o <format>   Process HTML content in various ways
+
+    -v            Show program version
+    -h            Print this message
+
+    -x            Extra debugging output
+ERREUR : Le fichier notes/test_erreur.md doit avoir un titre Markdown (ex: # Titre).
+anass@192 projet-notes % echo "#Mon titre" > notes/test_reussi.md
+anass@192 projet-notes % git add notes/test_reussi.md 
+anass@192 projet-notes % git commit -m "test reussi de titre"
+[main 2f8207f] test reussi de titre
+ Committer: ZAOUI ANASS <anass@192.168.1.48>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes/test_reussi.md
+anass@192 projet-notes % 
